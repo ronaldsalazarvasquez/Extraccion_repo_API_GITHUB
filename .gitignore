@@ -5,6 +5,15 @@
 /.pnp
 .pnp.js
 
+# dependencies
+/node_modules
+
+# build artifacts
+/build
+
+# environment variables
+.env
+
 # testing
 /coverage
 

@@ -1,38 +1,178 @@
-.App {
+/* --- PALETA DE COLORES "VIBRANT GRADIENT" --- */
+:root {
+  --primary-bg: linear-gradient(135deg, #e0f2f7 0%, #ffe0e6 50%, #f0e6ff 100%); /* Verde-Azul, Rosa, Lavanda */
+  --card-bg: rgba(255, 255, 255, 0.9); /* Tarjetas casi blancas para contraste */
+  --card-border: rgba(0, 0, 0, 0.1);
+  --text-primary: #333;
+  --text-secondary: #666;
+  --accent-gradient-orange: linear-gradient(90deg, #ff8c00 0%, #ff4500 100%); /* Naranja vibrante para el logo */
+  --accent-blue: #007bff;
+  --accent-green: #28a745;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--primary-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.app-header {
   text-align: center;
+  margin-bottom: 40px;
+}
+.app-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  background: var(--accent-gradient-orange); /* Título en degradado naranja */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* --- (Estilos de Inputs y Botones con la nueva paleta) --- */
+.input-section { display: flex; max-width: 600px; margin: 40px auto; gap: 10px; }
+.repo-input {
+  flex-grow: 1; padding: 12px 18px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 1rem;
+  background-color: var(--card-bg); color: var(--text-primary); box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+.repo-input::placeholder { color: var(--text-secondary); }
+.repo-input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); }
+.fetch-button {
+  padding: 12px 24px; background: var(--accent-gradient-orange); color: white; border: none; border-radius: 8px;
+  cursor: pointer; font-size: 1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
+}
+.fetch-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255, 100, 0, 0.3); }
+.fetch-button:disabled { background: #ccc; cursor: not-allowed; }
+
+/* --- (Estilos de Tarjetas para la nueva paleta) --- */
+.summary-card, .deep-dive-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  padding: 25px;
+}
+.summary-card h3, .deep-dive-card h3 {
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 15px; margin-bottom: 20px;
+  color: var(--accent-blue); /* Títulos de sección en azul */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.repo-author-info { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
+.repo-author-info img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent-blue); }
+.repo-author-info span { font-weight: 600; color: var(--accent-blue); }
+
+.metric-item span:first-child { font-size: 2rem; color: var(--accent-green); }
+.metric-item span { color: var(--text-primary); }
+.metric-item span:last-child { color: var(--text-secondary); }
+
+/* --- (Estilos del Heatmap para la nueva paleta) --- */
+.heatmap-container .react-calendar-heatmap .color-empty { fill: #f0f0f0; }
+.heatmap-container .react-calendar-heatmap .color-github-1 { fill: #c6e48b; }
+.heatmap-container .react-calendar-heatmap .color-github-2 { fill: #7bc96f; }
+.heatmap-container .react-calendar-heatmap .color-github-3 { fill: #239a3b; }
+.heatmap-container .react-calendar-heatmap .color-github-4 { fill: #196127; }
+
+
+/* --- LÍNEA DE TIEMPO CON EMOJIS, FILTROS Y PAGINACIÓN --- */
+.timeline-controls {
+  display: flex; gap: 15px; margin-bottom: 25px; justify-content: center;
+}
+.timeline-filter-select, .timeline-filter-input {
+  padding: 10px 15px; border: 1px solid var(--card-border); border-radius: 8px;
+  font-size: 0.95rem; background-color: var(--card-bg); color: var(--text-primary);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+.timeline-filter-select:focus, .timeline-filter-input:focus {
+  outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.timeline-container-vertical { position: relative; padding: 20px 0; }
+.timeline-container-vertical::after {
+  content: ''; position: absolute; width: 2px;
+  background: var(--accent-gradient-orange); /* Línea central en degradado naranja */
+  top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
 }
 
-.App-link {
-  color: #61dafb;
+.timeline-item { display: flex; position: relative; padding: 20px 0; }
+.timeline-item:nth-child(even) { justify-content: flex-end; }
+.timeline-item-content {
+  width: calc(50% - 50px);
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.timeline-item:hover .timeline-item-content { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); }
+
+.timeline-icon {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  font-size: 1.8rem; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-gradient-orange); /* Fondo del emoji en degradado naranja */
+  color: white; /* Color del emoji */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 2;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.timeline-item:nth-child(odd) .timeline-icon {
+  right: -20px; transform: translate(50%, -50%);
 }
+.timeline-item:nth-child(even) .timeline-icon {
+  left: -20px; transform: translate(-50%, -50%);
+}
+
+.timeline-tag {
+  display: block; color: var(--accent-blue); font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;
+}
+.timeline-message {
+  margin: 0 0 12px 0; font-size: 1rem; line-height: 1.5; color: var(--text-primary);
+  white-space: normal; overflow-wrap: break-word;
+}
+.timeline-author {
+  display: block; font-size: 0.85rem; color: var(--accent-green); font-style: italic;
+}
+
+.no-commits-message {
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 30px 0;
+}
+
+.pagination-controls {
+  display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 30px;
+}
+.pagination-button {
+  padding: 10px 20px; background: var(--accent-gradient-orange); color: white; border: none; border-radius: 8px;
+  cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
+}
+.pagination-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255, 100, 0, 0.3); }
+.pagination-button:disabled { background: #ccc; cursor: not-allowed; }
+.pagination-info {
+  font-size: 1rem; color: var(--text-primary); font-weight: 500;
+}
+
+
+/* --- (El resto de clases se mantienen, pero heredan los nuevos colores) --- */
+.dashboard-content { display: flex; flex-direction: column; gap: 30px; }
+.summary-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.main-card h2 { font-size: 1.8rem; margin: 0 0 10px 0; }
+.repo-description { color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
+.loading-spinner { border: 4px solid rgba(0,0,0,0.1); border-top: 4px solid #ff8c00; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 50px auto; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
